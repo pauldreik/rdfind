@@ -596,10 +596,14 @@ Rdutil::fillwithbytes(enum Fileinfo::readtobuffermode type,
       ++progress_count;
       progress_cb(progress_count);
     }
-    elem.fillwithbytes(type, lasttype, buffer, cksum, options);
+    // a file which could not be read must not be mistaken for a duplicate
+    const bool failed =
+      elem.fillwithbytes(type, lasttype, buffer, cksum, options) != 0;
+    elem.setdeleteflag(failed);
     if (options.nsecsleep > 0) {
       std::this_thread::sleep_for(duration);
     }
   }
+  cleanup();
   return 0;
 }

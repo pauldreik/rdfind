@@ -78,9 +78,11 @@ Fileinfo::fillwithbytes(enum readtobuffermode filltype,
   chk.reset();
 
   if (read_entire_file) {
+    bytes_to_read = static_cast<std::streamsize>(filesize);
     while (f1) {
       f1.read(buffer.data(), static_cast<std::streamsize>(buffer.size()));
       // gcount is never negative, the cast is safe.
+      bytes_to_read -= f1.gcount();
       chk.update(static_cast<std::size_t>(f1.gcount()), buffer.data());
     }
   } else {
@@ -91,6 +93,13 @@ Fileinfo::fillwithbytes(enum readtobuffermode filltype,
       bytes_to_read -= f1.gcount();
       chk.update(static_cast<std::size_t>(f1.gcount()), buffer.data());
     }
+  }
+
+  // do not rely on f1.bad(), libc++ does not set it on a read error
+  if (bytes_to_read > 0) {
+    std::cerr << "fillwithbytes.cc: Could not read all of file \"" << m_filename
+              << "\"" << std::endl;
+    return -1;
   }
 
   // store the result of the checksum calculation in somebytes
