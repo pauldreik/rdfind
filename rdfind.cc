@@ -207,11 +207,14 @@ main(int narg, const char* argv[])
       }();
     }
 
+    const auto size_before = filelist.size();
+
     // read bytes (destroys the sorting, for disk reading efficiency)
     gswd.fillwithbytes(it[0].first, it[-1].first, o, progress_callback);
 
     // remove non-duplicates
-    std::cout << "removed " << gswd.removeUniqSizeAndBuffer()
+    gswd.removeUniqSizeAndBuffer();
+    std::cout << "removed " << size_before - filelist.size()
               << " files from list. ";
     std::cout << filelist.size() << " files left." << std::endl;
   }

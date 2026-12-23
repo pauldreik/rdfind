@@ -134,6 +134,7 @@ set(testscripts
     testcases/md5collisions.sh
     testcases/sha1collisions.sh
     testcases/symlinking_action.sh
+    testcases/unreadable_files.sh
     testcases/verify_deterministic_operation.sh
     testcases/verify_dryrun_option.sh
     testcases/verify_filesize_option.sh
